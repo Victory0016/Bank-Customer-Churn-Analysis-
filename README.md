@@ -66,7 +66,7 @@ The objectives of this project were to:
   - **Churned** → `IF(Exited=1,"Yes","No")`
   - **Complained** → `IF(Complain=1,"Yes","No")`
 - Built PivotTables for customer segmentation.
-- Applied Advanced Excel Functions: `IF`, `COUNTAX`, `CALCULATE`, `DIVIDE`, `AVERAGE`, `REPT`, `CORRELATION`, `INDEX-MATCH`, `XLOOKUP`
+- Applied Advanced Excel Functions: `IF`, `COUNTAX`, `CALCULATE`, `DIVIDE`, `AVERAGE`, `REPT`, `CORRELATION`, `INDEX-MATCH`, `XLOOKUP`,`CONDITIONAL FORMULATING`
 
 ---
 
