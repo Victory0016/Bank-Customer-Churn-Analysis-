@@ -8,10 +8,10 @@
 - [Tools & Technologies Used](#tools--technologies-used)
 - [Data Preparation & Cleaning](#data-preparation--cleaning)
 - [Pivot Table Screenshots](#pivot-table-screenshots)
-- [KPI Calculations (with Table & Column References)](#kpi-calculations-with-table--column-references)
+- [Key Performance Indicators (KPIs)](#key-performance-indicators-kpis)
 - [Detailed Insights](#detailed-insights)
 - [Recommendations](#recommendations)
-- [Conclusion](#conclusion)  
+- [Conclusion](#conclusion)
 
   ## Introduction
 
@@ -30,25 +30,27 @@ In this project, I analyzed a customer churn dataset using Advanced Excel. The g
 
 ## Business Problem
 
-Recently, the bank noticed that many customers were closing their accounts. Management wanted answers to three big questions:
+The bank was experiencing high customer churn, with many clients closing their accounts.  
+This directly reduced revenue and threatened long-term growth. Management needed clear answers to three key questions:  
 
-- Who are the customers leaving?
-- Why are they leaving?
-- What can the bank do to keep them?
+- Who are the customers leaving?  
+- Why are they leaving?  
+- What can the bank do to keep them?  
 
-This project looks at customer demographics, account balances, satisfaction levels, and complaints to explain the reasons behind churn.
+The analysis revealed that churn was not random, it was strongly linked to factors such as customer satisfaction, complaints, account balances, tenure, geography, and demographics.  
+Alarmingly, the customers most likely to leave were often high-value clients with large balances, posing a serious risk to profitability.
 
 ---
 
 ## Objectives
 
-The objectives of this project were to:
+The analysis was guided by the following objectives:  
 
-- Identify the profile of churned customers (age, gender, geography, credit score, balance, etc.).
-- Explore how satisfaction scores, complaints, and product usage affect churn.
-- Measure the impact of tenure and salary on retention.
-- Build useful KPIs (e.g., churn rate, retention rate, average balance).
-- Recommend strategies the bank can use to retain customers.
+- Identify the **profile of churned customers** (age, gender, geography, balance, credit score, etc.).  
+- Understand the **reasons behind churn** (satisfaction, complaints, products, tenure).  
+- Measure **customer loyalty and risk** using KPIs such as churn rate, retention rate, and average balance.  
+- Provide **data-driven recommendations** that the bank can implement to reduce churn.  
+
 
 ---
 
@@ -57,44 +59,39 @@ The objectives of this project were to:
 
 ---
 
-## Data Preparation & Cleaning
+## Data Preparation & Cleaning  
 
-- Dataset contained 10,000 customer records.
-- Removed duplicates and handled missing values.
-- Standardized categorical data (gender, geography) for consistency.
-- Added two new columns:
-  - **Churned** → `IF(Exited=1,"Yes","No")`
-  - **Complained** → `IF(Complain=1,"Yes","No")`
-- Built PivotTables for customer segmentation.
-- Applied Advanced Excel Functions: `IF`, `COUNTAX`, `CALCULATE`, `DIVIDE`, `AVERAGE`, `REPT`, `CORRELATION`, `INDEX-MATCH`, `XLOOKUP`,`CONDITIONAL FORMULATING`
+Before analysis, the dataset of 10,000 customer records was thoroughly cleaned and prepared to ensure accuracy and consistency. Key steps included:
+
+- **Removing duplicates & handling missing values** to avoid skewed results.  
+- **Standardizing categorical fields** (such as gender and geography) for uniform analysis.  
+- **Creating new calculated fields** such as:  
+  - **Churned** → Flagging customers who exited.  
+  - **Complained** → Identifying customers who submitted complaints.  
+- **Building PivotTables** to segment customers and analyze churn patterns.  
+- **Applying advanced Excel techniques** (conditional logic, lookup functions, and correlations) to uncover deeper insights.  
 
 ---
 
-. Pivot Table Screenshots
+## Pivot Table Screenshots
 <img width="1919" height="979" alt="Screenshot 2025-08-29 212420" src="https://github.com/user-attachments/assets/3482c7b3-0108-4931-a595-1c5d5a065f31" />
 <img width="1919" height="976" alt="Screenshot 2025-08-29 212640" src="https://github.com/user-attachments/assets/75597c1c-cf59-493a-9286-e4599c676dae" />
 <img width="1919" height="973" alt="Screenshot 2025-08-29 212720" src="https://github.com/user-attachments/assets/fa6d2762-bae1-4b11-bd2b-9964714a1505" />
 
 ---
 
-## KPI Calculations (with Table & Column References)
+## Key Performance Indicators (KPIs)  
+To measure churn and retention, a set of KPIs were developed using the dataset.  
+These KPIs provided a clear picture of customer behavior and risk:  
 
-All KPIs were calculated using PivotTables with the `BankChurn` dataset table.
+- **Customer Base:** The dataset covered 10,000 customers.  
+- **Churn vs Retention:** Churn rate highlighted how many customers exited, while retention rate confirmed that most customers still remained active.  
+- **Customer Value:** Retained customers had stronger balances, but many **high-balance customers were leaving**, which put profitability at risk.  
+- **Customer Experience:** The average satisfaction score revealed mid-level ratings, with churn highest among customers rating 2 or 4 out of 5. A star-based metric was created to track satisfaction visually.  
+- **Demographics & Loyalty:** Average age and tenure showed that older customers were more likely to churn, while long-tenure customers were more loyal.  
+- **Visual Indicators:** Retention and churn were represented through progress bars and satisfaction stars for quick interpretation.  
 
-| KPI | Formula / Function Used | Purpose |
-|-----|-------------------------|---------|
-| Total Customers | `=COUNTAX(BankChurn, BankChurn[Customer ID])` | Total customer base |
-| Churned Customers | `=CALCULATE(COUNTAX(BankChurn, BankChurn[Customer ID]), BankChurn[Exited]=1)` | Customers who exited |
-| Retained Customers | `=CALCULATE(COUNTAX(BankChurn, BankChurn[Customer ID]), BankChurn[Exited]=0)` | Customers who stayed |
-| Churn Rate (%) | `=DIVIDE([Churned Customers], [Total Customers])` | % of customers who exited |
-| Retention Rate (%) | `=DIVIDE([Retained Customers], [Total Customers])` | % of customers retained |
-| Average Satisfaction Score | `=CALCULATE(AVERAGE(BankChurn[Satisfaction Score]))` | Mean satisfaction rating |
-| Satisfaction (Stars) | `=REPT("★", INT(BankChurn[Satisfaction Score])) & IF(BankChurn[Satisfaction Score]-INT(BankChurn[Satisfaction Score])>=0.5,"☆","") & REPT("☆", 5-INT(BankChurn[Satisfaction Score])-IF(BankChurn[Satisfaction Score]-INT(BankChurn[Satisfaction Score])>=0.5,1,0))` | Converts satisfaction score to stars (e.g., ★★★★☆) |
-| Average Age | `=AVERAGE(BankChurn[Age])` | Mean age of customers |
-| Average Tenure | `=AVERAGE(BankChurn[Tenure])` | Mean tenure (years) |
-| Average Balance (Churned) | `=CALCULATE(AVERAGE(BankChurn[Balance]), BankChurn[Exited]=1)` | Avg. balance of churned |
-| Average Balance (Retained) | `=CALCULATE(AVERAGE(BankChurn[Balance]), BankChurn[Exited]=0)` | Avg. balance of retained |
-| Retention/Churn Bars | `=REPT("█", ROUND([Retention Rate]*20,0)) & REPT("░", 20-ROUND([Retention Rate]*20,0))` | Progress bar-style visualization |
+These KPIs not only quantified churn but also supported the insights, linking numbers directly to business risks.  
 
 ---
 
@@ -143,27 +140,27 @@ Poor complaint handling drives churn.
 
 ---
 
-## Recommendations
+## Recommendations   
+Based on the analysis, the following actions were recommended:  
 
-- Investigate Germany: Study local competitors and customer needs
-- Protect High-Value Customers: Provide loyalty rewards and better support for customers with large balances
-- Simplify Products: Customers with too many products churn more  simplify offerings
-- Improve Complaint Handling: Build a faster, more effective resolution system
-- Raise Satisfaction: Focus on customers who rated 2 or 4 out of 5
-- Target Female Customers: Create tailored engagement for women
-- Reward Loyal Customers: Offer discounts, perks, or bonuses to long-term clients
+- **Improve Complaint Handling** → Create faster, more effective resolution systems to reduce dissatisfaction.  
+- **Protect High-Value Customers** → Introduce loyalty programs and personalized support for customers with larger balances.  
+- **Simplify Product Offerings** → Reduce complexity to avoid overwhelming customers with too many services.  
+- **Target At-Risk Segments** → Focus on German customers, female clients, and those with mid-range satisfaction scores.  
+- **Reward Loyal Customers** → Provide perks, discounts, or recognition to long-tenure customers.  
+
 
 ---
 
 ## Conclusion
 
-This analysis shows that churn follows clear patterns: age, geography, balance, satisfaction, gender, and complaints all influence whether a customer stays or leaves.
+The project confirmed that churn was being driven by specific, measurable factors and that the bank was at risk of losing some of its most profitable customers.  
 
-The biggest concern is that high-value customers with large balances are leaving, which directly threatens profitability.
+By implementing the recommendations, the bank can:  
+- Retain more valuable clients.  
+- Improve satisfaction and loyalty.  
+- Protect revenue and ensure sustainable growth.  
 
-By improving satisfaction, handling complaints better, simplifying products, and focusing on at-risk groups like German customers and female clients, the bank can reduce churn and increase loyalty.
+In simple terms: **customers who feel valued and supported stay, those who don’t, leave.**  
 
-In simple terms: happy customers stay, unhappy customers leave, this analysis shows where happiness is missing.
-
----
                
